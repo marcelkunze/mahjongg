@@ -1,0 +1,937 @@
+:root,
+[data-theme='jade'] {
+  --bg-primary: #0b2922;
+  --bg-secondary: #124035;
+  --bg-accent-glow: rgba(45, 212, 191, 0.16);
+  --header-bg: rgba(10, 32, 27, 0.78);
+  --header-border: rgba(255, 255, 255, 0.14);
+  --surface-card: rgba(14, 42, 35, 0.94);
+  --text-primary: #f8fafc;
+  --text-muted: #a7cbbd;
+  --accent: #34d399;
+  --accent-strong: #10b981;
+  --gold: #fbbf24;
+
+  --tile-face-top: #fffefb;
+  --tile-face-bottom: #efe6d5;
+  --tile-face-border: #dfd2bc;
+  --tile-side-ivory: #d7c7ac;
+  --tile-back-base: #15803d;
+  --tile-back-dark: #0f5328;
+  --tile-ink-dark: #1e293b;
+  --tile-sheen: rgba(255, 255, 255, 0.72);
+}
+
+[data-theme='obsidian'] {
+  --bg-primary: #090d16;
+  --bg-secondary: #131c31;
+  --bg-accent-glow: rgba(99, 102, 241, 0.18);
+  --header-bg: rgba(12, 17, 29, 0.82);
+  --header-border: rgba(148, 163, 184, 0.18);
+  --surface-card: rgba(15, 23, 42, 0.95);
+  --text-primary: #f1f5f9;
+  --text-muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-strong: #0ea5e9;
+  --gold: #facc15;
+
+  --tile-face-top: #f8fafc;
+  --tile-face-bottom: #e2e8f0;
+  --tile-face-border: #cbd5e1;
+  --tile-side-ivory: #94a3b8;
+  --tile-back-base: #312e81;
+  --tile-back-dark: #1e1b4b;
+  --tile-ink-dark: #0f172a;
+  --tile-sheen: rgba(255, 255, 255, 0.65);
+}
+
+[data-theme='sakura'] {
+  --bg-primary: #261224;
+  --bg-secondary: #3f1d38;
+  --bg-accent-glow: rgba(244, 114, 182, 0.2);
+  --header-bg: rgba(36, 16, 33, 0.8);
+  --header-border: rgba(251, 207, 232, 0.18);
+  --surface-card: rgba(45, 20, 42, 0.95);
+  --text-primary: #fdf2f8;
+  --text-muted: #f5d0fe;
+  --accent: #f472b6;
+  --accent-strong: #ec4899;
+  --gold: #fde047;
+
+  --tile-face-top: #fffafa;
+  --tile-face-bottom: #fce7f3;
+  --tile-face-border: #f9a8d4;
+  --tile-side-ivory: #f4afcd;
+  --tile-back-base: #be185d;
+  --tile-back-dark: #831843;
+  --tile-ink-dark: #3b0764;
+  --tile-sheen: rgba(255, 255, 255, 0.78);
+}
+
+[data-theme='imperial'] {
+  --bg-primary: #27160c;
+  --bg-secondary: #432312;
+  --bg-accent-glow: rgba(251, 191, 36, 0.2);
+  --header-bg: rgba(38, 20, 10, 0.82);
+  --header-border: rgba(253, 230, 138, 0.18);
+  --surface-card: rgba(48, 25, 13, 0.95);
+  --text-primary: #fffbeb;
+  --text-muted: #fde68a;
+  --accent: #fbbf24;
+  --accent-strong: #f59e0b;
+  --gold: #fcd34d;
+
+  --tile-face-top: #fffdf5;
+  --tile-face-bottom: #f6e7c1;
+  --tile-face-border: #e5c98b;
+  --tile-side-ivory: #d4b06a;
+  --tile-back-base: #b91c1c;
+  --tile-back-dark: #7f1d1d;
+  --tile-ink-dark: #291509;
+  --tile-sheen: rgba(255, 255, 255, 0.74);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family:
+    'Inter',
+    'Cantarell',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  color: var(--text-primary);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  background:
+    radial-gradient(circle at 50% 38%, var(--bg-accent-glow), transparent 62%),
+    radial-gradient(ellipse at 50% 50%, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+}
+
+/* Subtle decorative silk lattice overlay */
+.shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    radial-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position:
+    0 0,
+    14px 14px;
+}
+
+/* GNOME Libadwaita-inspired floating glass header bar */
+.header-bar {
+  position: relative;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  padding: 8px 14px;
+  background: var(--header-bg);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-bottom: 1px solid var(--header-border);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+}
+
+.header-left,
+.header-center,
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 4px;
+}
+
+.brand-tile {
+  width: 32px;
+  height: 36px;
+  border-radius: 8px;
+  background: linear-gradient(145deg, var(--tile-face-top), var(--tile-face-bottom));
+  border: 1px solid var(--tile-face-border);
+  box-shadow:
+    0 3px 0 var(--tile-back-base),
+    0 6px 12px rgba(0, 0, 0, 0.35);
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  font-weight: 800;
+  color: #c92a2a;
+  font-family: serif;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand-title {
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+}
+
+/* Buttons & Pills */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text-primary);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.16s ease,
+    transform 0.12s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+  white-space: nowrap;
+}
+
+.btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.26);
+  transform: translateY(-1px);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+}
+
+.btn-icon {
+  width: 34px;
+  padding: 0;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: #042f2e;
+  border-color: rgba(255, 255, 255, 0.3);
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.07);
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+}
+
+.btn-active {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent) inset;
+}
+
+/* Live HUD status pills */
+.hud-strip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 6px;
+  border-radius: 11px;
+  background: rgba(0, 0, 0, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.hud-metric {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 7px;
+  border-radius: 8px;
+  font-size: 12.5px;
+}
+
+.hud-label {
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.hud-value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+  font-size: 14px;
+}
+
+.hud-divider {
+  width: 1px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.combo-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f59e0b, #ef4444);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  box-shadow: 0 2px 10px rgba(245, 158, 11, 0.45);
+  animation: popIn 0.22s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+.penalty-toast {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.95);
+  color: #1c1917;
+  font-size: 12.5px;
+  font-weight: 750;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  animation: toastFloat 1.5s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes toastFloat {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 8px) scale(0.92);
+  }
+  16% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(-50%, -4px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -14px) scale(0.96);
+  }
+}
+
+/* Main Board Stage */
+.stage-viewport {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 16px;
+}
+
+.board-canvas {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  flex-shrink: 0;
+  transform-origin: center center;
+  transition: filter 0.25s ease;
+}
+
+/* 3D Tactile Shiny Mahjong Tile */
+.tile {
+  position: absolute;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  outline: none;
+  border-radius: 11px;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.18s ease,
+    opacity 0.2s ease;
+}
+
+/* Ambient shadow cast onto lower tiles / table */
+.tile::before {
+  content: '';
+  position: absolute;
+  inset: 4px -7px -9px 5px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, calc(0.28 + var(--z-level, 0) * 0.06));
+  filter: blur(calc(5px + var(--z-level, 0) * 1.6px));
+  z-index: 0;
+  pointer-events: none;
+  transition: transform 0.16s ease;
+}
+
+/* Extruded 3D two-tone tile body (colored jade/lacquer back + ivory bevel) */
+.tile-extrusion {
+  position: absolute;
+  inset: 0;
+  border-radius: 11px;
+  background: linear-gradient(145deg, var(--tile-back-base), var(--tile-back-dark));
+  transform: translate(5px, 7px);
+  box-shadow:
+    -2px -2px 0 var(--tile-side-ivory),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.35);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Chamfered shiny porcelain face */
+.tile-face {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  background: linear-gradient(
+    160deg,
+    var(--tile-face-top) 0%,
+    var(--tile-face-top) 42%,
+    var(--tile-face-bottom) 100%
+  );
+  border: 1.5px solid var(--tile-face-border);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.92),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.09),
+    0 2px 0 var(--tile-side-ivory);
+  z-index: 2;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Glossy diagonal specular reflection across tile face */
+.tile-face::after {
+  content: '';
+  position: absolute;
+  top: -35%;
+  left: -45%;
+  width: 130%;
+  height: 75%;
+  background: linear-gradient(
+    180deg,
+    var(--tile-sheen) 0%,
+    rgba(255, 255, 255, 0.12) 55%,
+    transparent 100%
+  );
+  transform: rotate(-18deg);
+  pointer-events: none;
+}
+
+.tile-svg {
+  width: 90%;
+  height: 90%;
+  position: relative;
+  z-index: 3;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.6));
+}
+
+/* Subtle elevation brightness by z layer so stacked tiers read effortlessly */
+.tile[data-z='0'] .tile-face {
+  filter: brightness(0.95);
+}
+.tile[data-z='1'] .tile-face {
+  filter: brightness(0.985);
+}
+.tile[data-z='2'] .tile-face {
+  filter: brightness(1.01);
+}
+.tile[data-z='3'] .tile-face,
+.tile[data-z='4'] .tile-face {
+  filter: brightness(1.035);
+}
+
+/* Free tile hover lift */
+.tile.is-free:hover {
+  transform: translate(-2px, -4px);
+}
+
+.tile.is-free:hover::before {
+  transform: translate(3px, 5px);
+}
+
+.tile.is-free:hover .tile-face {
+  border-color: var(--accent);
+}
+
+/* Optional Highlight-Free-Tiles helper mode */
+.board-canvas.highlight-free .tile:not(.is-free) .tile-face {
+  filter: brightness(0.72) saturate(0.72);
+}
+
+/* Selected tile state */
+.tile.is-selected {
+  transform: translate(-3px, -6px);
+}
+
+.tile.is-selected .tile-face {
+  border: 2.5px solid var(--accent);
+  box-shadow:
+    0 0 0 3px rgba(52, 211, 153, 0.35),
+    0 0 22px var(--accent),
+    inset 0 2px 4px #ffffff;
+}
+
+/* Hint tile golden pulse */
+.tile.is-hinted {
+  animation: hintFloat 1.1s ease-in-out infinite alternate;
+}
+
+.tile.is-hinted .tile-face {
+  border: 2.5px solid var(--gold);
+  box-shadow:
+    0 0 0 4px rgba(251, 191, 36, 0.38),
+    0 0 26px rgba(251, 191, 36, 0.85),
+    inset 0 2px 4px #ffffff;
+}
+
+@keyframes hintFloat {
+  from {
+    transform: translate(-1px, -2px);
+  }
+  to {
+    transform: translate(-3px, -7px);
+  }
+}
+
+/* Blocked tile shake feedback (GNOME Mahjongg cue) */
+.tile.is-shaking {
+  animation: blockedShake 0.32s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+@keyframes blockedShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px) rotate(-1.2deg);
+  }
+  45% {
+    transform: translateX(5px) rotate(1.2deg);
+  }
+  70% {
+    transform: translateX(-3px);
+  }
+  85% {
+    transform: translateX(2px);
+  }
+}
+
+/* Match removal pop animation */
+.tile.is-removing {
+  pointer-events: none;
+  animation: matchVanish 0.32s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+}
+
+@keyframes matchVanish {
+  0% {
+    transform: translate(-3px, -6px) scale(1.06);
+    opacity: 1;
+    filter: brightness(1.35);
+  }
+  100% {
+    transform: translate(-6px, -22px) scale(0.45);
+    opacity: 0;
+    filter: brightness(1.8);
+  }
+}
+
+/* Sparkle burst particles on match */
+.sparkle-particle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffbeb 10%, var(--gold) 65%, transparent 100%);
+  pointer-events: none;
+  z-index: 9999;
+  animation: particleFly 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes particleFly {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx, 0px), var(--dy, 0px)) scale(0.2);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Overlays & Modals (Pause, Stuck Banner, Layout Picker, High Scores, Victory, Help) */
+.overlay-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: rgba(5, 12, 16, 0.68);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.18s ease;
+}
+
+/* Pause screen hides board tiles completely so players cannot study the board while timer is stopped */
+.pause-curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  background: rgba(8, 18, 20, 0.82);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 680px;
+  max-height: 86vh;
+  overflow-y: auto;
+  border-radius: 20px;
+  background: var(--surface-card);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+  padding: 24px;
+  animation: popIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-card.compact {
+  max-width: 440px;
+  text-align: center;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.modal-title {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.modal-desc {
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+/* Layout Gallery Grid with miniature live SVG silhouettes */
+.layout-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 12px;
+}
+
+.layout-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-primary);
+  cursor: pointer;
+  text-align: left;
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease,
+    transform 0.14s ease;
+}
+
+.layout-card:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.28);
+  transform: translateY(-2px);
+}
+
+.layout-card.is-current {
+  border-color: var(--accent);
+  background: rgba(52, 211, 153, 0.12);
+  box-shadow: 0 0 0 1px var(--accent) inset;
+}
+
+.layout-preview {
+  width: 100%;
+  height: 82px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.26);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+}
+
+.layout-card-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.layout-name {
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.difficulty-badge {
+  font-size: 10.5px;
+  font-weight: 750;
+  padding: 2px 7px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.diff-easy {
+  background: rgba(52, 211, 153, 0.2);
+  color: #6ee7b7;
+}
+.diff-medium {
+  background: rgba(251, 191, 36, 0.2);
+  color: #fde68a;
+}
+.diff-hard {
+  background: rgba(248, 113, 113, 0.22);
+  color: #fca5a5;
+}
+
+.layout-blurb {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+/* Stuck floating banner */
+.stuck-banner {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 20px;
+  border-radius: 16px;
+  background: var(--surface-card);
+  border: 1.5px solid var(--gold);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  animation: popIn 0.22s ease;
+}
+
+/* Scores table */
+.scores-filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.select-input {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(0, 0, 0, 0.3);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.scores-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.scores-table th,
+.scores-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.scores-table th {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Theme swatches */
+.theme-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 3px;
+}
+
+.theme-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.28);
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.theme-dot:hover {
+  transform: scale(1.14);
+}
+
+.theme-dot.is-active {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+/* Victory Stats Grid */
+.victory-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.stat-box {
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stat-box-value {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-box-label {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+/* Shortcuts list */
+.shortcut-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.shortcut-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 13px;
+}
+
+kbd {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+@media (max-width: 1120px) {
+  .header-bar {
+    justify-content: center;
+    padding: 8px 12px;
+  }
+  .btn-text-hide-mobile {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .shortcut-grid {
+    grid-template-columns: 1fr;
+  }
+}
